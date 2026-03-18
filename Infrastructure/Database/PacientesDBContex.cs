@@ -16,29 +16,12 @@ namespace _20241930068_AlvinAmaya_WebApiPacientesExamen.Infrastructure.Database
             {
                 entity.ToTable("pacientes");
                 entity.HasKey(e => e.id);
-                entity.Property(e => e.id)
-                    .HasColumnName("id")
-                    .HasColumnType("INT");
-
-                entity.Property(e => e.nombreCompleto)
-                    .HasColumnName("nombrecompleto")
-                    .HasColumnType("VARCHAR(500)");
-
-                entity.Property(e => e.numeroIdentidad)
-                    .HasColumnName('numeroidentidad')
-                    .HasColumnType('VARCHAR(20)');
-
-                entity.Property(e => e.fechaNacimiento)
-                    .HasColumnName('fechanacimiento')
-                    .HasColumnType('TIMESTAMP');
-
-                entity.Property(e => e.telefono)
-                    .HasColumnName('telefono')
-                    .HasColumnType('VARCHAR(10)');
-
-                entity.Property(e => e.activo)
-                    .HasColumnName('activo')
-                    .HasColumnType('bit');
+                entity.Property(e => e.id);
+                entity.Property(e => e.nombreCompleto);
+                entity.Property(e => e.numeroIdentidad);
+                entity.Property(e => e.fechaNacimiento);
+                entity.Property(e => e.telefono);
+                entity.Property(e => e.activo);
             });
         }
     }
