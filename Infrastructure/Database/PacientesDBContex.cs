@@ -14,14 +14,31 @@ namespace _20241930068_AlvinAmaya_WebApiPacientesExamen.Infrastructure.Database
             base.OnModelCreating(modelBuilder);
             modelBuilder.Entity<Paciente>(entity =>
             {
-                //entity.ToTable("Pacientes");
+                entity.ToTable("pacientes");
                 entity.HasKey(e => e.id);
-                entity.Property(e => e.id);
-                entity.Property(e => e.nombreCompleto).IsRequired();
-                entity.Property(e => e.numeroIdentidad).IsRequired();
-                entity.Property(e => e.fechaNacimiento).IsRequired();
-                entity.Property(e => e.telefono).IsRequired();
-                entity.Property(e => e.activo).IsRequired();
+                entity.Property(e => e.id)
+                    .HasColumnName("id")
+                    .HasColumnType("INT");
+
+                entity.Property(e => e.nombreCompleto)
+                    .HasColumnName("nombrecompleto")
+                    .HasColumnType("VARCHAR(500)");
+
+                entity.Property(e => e.numeroIdentidad)
+                    .HasColumnName('numeroidentidad')
+                    .HasColumnType('VARCHAR(20)');
+
+                entity.Property(e => e.fechaNacimiento)
+                    .HasColumnName('fechanacimiento')
+                    .HasColumnType('TIMESTAMP');
+
+                entity.Property(e => e.telefono)
+                    .HasColumnName('telefono')
+                    .HasColumnType('VARCHAR(10)');
+
+                entity.Property(e => e.activo)
+                    .HasColumnName('activo')
+                    .HasColumnType('bit');
             });
         }
     }
